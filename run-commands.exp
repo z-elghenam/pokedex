@@ -1,0 +1,13 @@
+#!/usr/bin/expect -f
+set timeout 10
+log_file repl.log
+spawn node dist/main.js
+expect "Pokedex > "
+send "map\r"
+expect "Pokedex > "
+send "map\r"
+expect "Pokedex > "
+send "mapb\r"
+expect "Pokedex > "
+send "exit\r"
+expect eof
